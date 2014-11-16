@@ -70,8 +70,8 @@ public class LoadingEvent {
 ```java
 public class LoadingFragment extends Fragment {
 
-    // 5. Now let's have a fragment which initiates loading and posts
-    // loading event to the bus.
+    // 5. Now let's have a fragment which initiates loading and 
+    // posts loading event to the bus.
 
     private LoadingEvent mLoadingEvent;
 
@@ -79,23 +79,26 @@ public class LoadingFragment extends Fragment {
     public void onClick(View view) {
         // ... initiate loading first 
         
-        mLoadingEvent = new LoadingEvent(LoadingEvent.STATE_STARTED);
+        mLoadingEvent = new LoadingEvent(
+                LoadingEvent.STATE_STARTED);
         TinyBus.from(getActivity()).post(mLoadingEvent);
     }
     
-    // 6. If we want to have a "sticky" event which gets posted to all
-    // listeners even if they are registered after we posted the event, 
-    // we have to implement a producer method as following.
+    // 6. If we want to have a "sticky" event which gets posted 
+    // to all listeners even if they are registered after we 
+    // posted the event, we have to implement a producer method
+    // as following.
     
     @Produce
     public LoadingEvent getLastLoadingEvent() {
         return mLoadingEvent;
     }
     
-    // 7. To be able to produce events, producer has to be registered 
-    // onto the bus. To register a fragment as a listener, we use 
-    // pretty much same techniques, but we use another TinyBus.from() 
-    // factory method to access the bus instance.
+    // 7. To be able to produce events, producer has to be 
+    // registered onto the bus. To register a fragment as a 
+    // listener, we use same techniques, by calling same 
+    // TinyBus.from() factory method to access the bus
+    // instance.
     
     @Override
     public void onStart() {
@@ -109,16 +112,17 @@ public class LoadingFragment extends Fragment {
       super.onStop();
     }
 
-    // 8. Now, once user initialtes a loading inside our fragment, 
-    // activity gets notified too.
+    // 8. Now, once user initiates loading inside our 
+    // fragment, activity gets notified too.
 }
 ```
 
 ```java
 public class AnotherFragment extends Fragment {
 
-    // 9. If we have another fragment, which needs to receive loading
-    // events, we can register it in the very same way.
+    // 9. If we have another fragment, which needs to
+    // receive loading events, we can register it in 
+    // the very same way.
 
     @Override
     public void onStart() {
@@ -139,7 +143,7 @@ public class AnotherFragment extends Fragment {
 }
 ```
 
-Alternatively, if you need a single bus instance for the whole application, you have to request it from your application context. In the example below a fragment will post an event to the single event bus instance. Any receiver registrered at the same bus instance will receive this event.
+Alternatively, if you need a single bus instance for the whole application, you have to request it from your application context. In the example below a fragment will post an event to the single event bus instance. Any receiver registered at the same bus instance will receive this event.
 
 ```java
 public class BackgroundFragment extends Fragment {
@@ -148,7 +152,8 @@ public class BackgroundFragment extends Fragment {
     public void onCreate(Bundle savedInstanceState) {
         
         // 1. Get singleton bus instance
-        TinyBus bus = TinyBus.from(getActivity().getApplicationContext());
+        TinyBus bus = TinyBus.from(getActivity()
+                .getApplicationContext());
         
         // 2. Post event
         bus.post(new LoadingEvent(LoadingEvent.STATE_STARTED));
