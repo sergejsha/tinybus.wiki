@@ -21,10 +21,10 @@ public class MainActivity extends Activity {
     } 
     
     
-    // 2. Every event receiver has to be registered to be able to receive 
-    // events and unregister when it is not interested in events anymore. 
-    // The best place to do it is inside onStart()/onStop() methods or your
-    // activity or fragment.
+    // 2. Every event receiver has to be registered to be able to 
+    // receive events and unregister when it is not interested in
+    // events anymore. The best place to do it is inside onStart()
+    // and onStop() methods of activity or fragment.
     
     @Override
     protected void onStart(Bundle savedInstance) {
@@ -38,9 +38,9 @@ public class MainActivity extends Activity {
       super.onStop();
     }
   
-    // 3. Now activity is able to receive events. Let's implement a callback
-    // method for an event of type LoadingEvent. Callback must be a public
-    // method with @Subscribe annotation.
+    // 3. Now activity is able to receive events. Let's implement 
+    // a callback method for an event of type LoadingEvent. 
+    // Callback must be a public method with @Subscribe annotation.
     
     @Subscribe
     public void onLoadingEvent(LoadingEvent event) {
