@@ -1,4 +1,4 @@
-If you use `TinyBus` with `AndroidAnnotations` you will notice that exported annotated method do not get called by `TinBus`. This is because `TinyBus` by design doesn't scan method inheritance to find all subscribers to ensure high runtime performance. To overcome this restriction you should use inner event handler class as shown in the example below.
+If you use `TinyBus` with `AndroidAnnotations` you will notice that exported annotated methods do not get called by `TinyBus`. This is because `TinyBus` by design doesn't scan method inheritance to find all subscribers to ensure high runtime performance. To overcome this restriction you should use inner event handler class as shown in the example below.
 
 ```java
 @EActivity
